@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "n": 10000,
+    "engine": "engine.js",
+    "date": "2026-12-20"
+  },
+  "matrix": [
+    {
+      "key": "mirror_balance",
+      "label": "均衡队镜像（零羁绊对照）",
+      "a": "balance",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 49.59,
+      "loseRate": 50.38,
+      "drawRate": 0.03,
+      "avgRounds": 13.7,
+      "avgDamage": 4405
+    },
+    {
+      "key": "firemix_vs_balance",
+      "label": "炎阵容·无羁绊 vs 均衡",
+      "a": "firemix",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 49.03,
+      "loseRate": 50.83,
+      "drawRate": 0.14,
+      "avgRounds": 13.6,
+      "avgDamage": 4389
+    },
+    {
+      "key": "watermix_vs_balance",
+      "label": "水阵容·无羁绊 vs 均衡",
+      "a": "watermix",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 42.84,
+      "loseRate": 57.14,
+      "drawRate": 0.02,
+      "avgRounds": 14.2,
+      "avgDamage": 4476
+    },
+    {
+      "key": "windmix_vs_balance",
+      "label": "风阵容·无羁绊 vs 均衡",
+      "a": "windmix",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 45.99,
+      "loseRate": 53.96,
+      "drawRate": 0.05,
+      "avgRounds": 14.1,
+      "avgDamage": 4549
+    },
+    {
+      "key": "firecore_vs_balance",
+      "label": "炎核（Ⅲ级羁绊） vs 均衡",
+      "a": "firecore",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 83.53,
+      "loseRate": 16.34,
+      "drawRate": 0.13,
+      "avgRounds": 11.8,
+      "avgDamage": 4713
+    },
+    {
+      "key": "watercore_vs_balance",
+      "label": "水核（Ⅲ级羁绊） vs 均衡",
+      "a": "watercore",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 79.62,
+      "loseRate": 20.38,
+      "drawRate": 0,
+      "avgRounds": 13.1,
+      "avgDamage": 4975
+    },
+    {
+      "key": "windcore_vs_balance",
+      "label": "风核（Ⅲ级羁绊） vs 均衡",
+      "a": "windcore",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 83.49,
+      "loseRate": 16.51,
+      "drawRate": 0,
+      "avgRounds": 11.9,
+      "avgDamage": 5031
+    },
+    {
+      "key": "dual_vs_balance",
+      "label": "双羁绊（Ⅰ+Ⅱ） vs 均衡",
+      "a": "dual",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 62.29,
+      "loseRate": 37.69,
+      "drawRate": 0.02,
+      "avgRounds": 13.5,
+      "avgDamage": 4782
+    },
+    {
+      "key": "firecore_vs_firemix",
+      "label": "炎核 vs 炎无羁绊（羁绊净收益）",
+      "a": "firecore",
+      "b": "firemix",
+      "n": 10000,
+      "winRate": 85.01,
+      "loseRate": 14.91,
+      "drawRate": 0.08,
+      "avgRounds": 11.7,
+      "avgDamage": 4669
+    },
+    {
+      "key": "watercore_vs_watermix",
+      "label": "水核 vs 水无羁绊（羁绊净收益）",
+      "a": "watercore",
+      "b": "watermix",
+      "n": 10000,
+      "winRate": 84.32,
+      "loseRate": 15.68,
+      "drawRate": 0,
+      "avgRounds": 13.2,
+      "avgDamage": 5018
+    },
+    {
+      "key": "windcore_vs_windmix",
+      "label": "风核 vs 风无羁绊（羁绊净收益）",
+      "a": "windcore",
+      "b": "windmix",
+      "n": 10000,
+      "winRate": 89.79,
+      "loseRate": 10.21,
+      "drawRate": 0,
+      "avgRounds": 11.9,
+      "avgDamage": 5050
+    },
+    {
+      "key": "thundercore_vs_balance",
+      "label": "雷核（Ⅲ级羁绊） vs 均衡",
+      "a": "thundercore",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 84.17,
+      "loseRate": 15.78,
+      "drawRate": 0.05,
+      "avgRounds": 11.3,
+      "avgDamage": 4971
+    },
+    {
+      "key": "darkcore_vs_balance",
+      "label": "暗核（Ⅲ级羁绊） vs 均衡",
+      "a": "darkcore",
+      "b": "balance",
+      "n": 10000,
+      "winRate": 87.07,
+      "loseRate": 12.92,
+      "drawRate": 0.01,
+      "avgRounds": 12.5,
+      "avgDamage": 5051
+    },
+    {
+      "key": "fire_vs_water",
+      "label": "炎核 vs 水核",
+      "a": "firecore",
+      "b": "watercore",
+      "n": 10000,
+      "winRate": 58.67,
+      "loseRate": 41.2,
+      "drawRate": 0.13,
+      "avgRounds": 12.7,
+      "avgDamage": 4649
+    },
+    {
+      "key": "water_vs_wind",
+      "label": "水核 vs 风核",
+      "a": "watercore",
+      "b": "windcore",
+      "n": 10000,
+      "winRate": 38.97,
+      "loseRate": 61.03,
+      "drawRate": 0,
+      "avgRounds": 12.9,
+      "avgDamage": 4310
+    },
+    {
+      "key": "wind_vs_fire",
+      "label": "风核 vs 炎核",
+      "a": "windcore",
+      "b": "firecore",
+      "n": 10000,
+      "winRate": 54.32,
+      "loseRate": 45.5,
+      "drawRate": 0.18,
+      "avgRounds": 11.9,
+      "avgDamage": 4656
+    },
+    {
+      "key": "thunder_vs_dark",
+      "label": "雷核 vs 暗核",
+      "a": "thundercore",
+      "b": "darkcore",
+      "n": 10000,
+      "winRate": 44.69,
+      "loseRate": 55.31,
+      "drawRate": 0,
+      "avgRounds": 12.3,
+      "avgDamage": 4868
+    },
+    {
+      "key": "fire_vs_thunder",
+      "label": "炎核 vs 雷核",
+      "a": "firecore",
+      "b": "thundercore",
+      "n": 10000,
+      "winRate": 52.33,
+      "loseRate": 47.46,
+      "drawRate": 0.21,
+      "avgRounds": 11.4,
+      "avgDamage": 4321
+    },
+    {
+      "key": "dark_vs_water",
+      "label": "暗核 vs 水核",
+      "a": "darkcore",
+      "b": "watercore",
+      "n": 10000,
+      "winRate": 65.05,
+      "loseRate": 34.92,
+      "drawRate": 0.03,
+      "avgRounds": 13.8,
+      "avgDamage": 5047
+    }
+  ],
+  "dps": [
+    {
+      "key": "firecore",
+      "label": "炎核队（Ⅲ级羁绊）",
+      "avgDamage30": 21201
+    },
+    {
+      "key": "watercore",
+      "label": "水核队（Ⅲ级羁绊）",
+      "avgDamage30": 21071
+    },
+    {
+      "key": "windcore",
+      "label": "风核队（Ⅲ级羁绊）",
+      "avgDamage30": 22297
+    },
+    {
+      "key": "balance",
+      "label": "均衡队（混编·无羁绊）",
+      "avgDamage30": 18574
+    },
+    {
+      "key": "dual",
+      "label": "双羁绊队（Ⅰ+Ⅱ）",
+      "avgDamage30": 20847
+    }
+  ],
+  "sampleBattle": {
+    "seed": 7,
+    "winner": "A",
+    "rounds": 13,
+    "dmgA": 4848,
+    "dmgB": 3945,
+    "log": [
+      {
+        "t": "hit",
+        "who": "疾影",
+        "target": "汐雨",
+        "dmg": 133,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "疾影",
+        "msg": "疾袭"
+      },
+      {
+        "t": "hit",
+        "who": "疾影",
+        "target": "烬刃",
+        "dmg": 144,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "疾影",
+        "msg": "疾袭"
+      },
+      {
+        "t": "hit",
+        "who": "焚羽",
+        "target": "汐雨",
+        "dmg": 166,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "hit",
+        "who": "焚羽",
+        "target": "汐雨",
+        "dmg": 166,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "焚羽",
+        "msg": "双翎"
+      },
+      {
+        "t": "hit",
+        "who": "汐雨",
+        "target": "烬刃",
+        "dmg": 183,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "汐雨",
+        "msg": "暴雨"
+      },
+      {
+        "t": "reflect",
+        "who": "烬刃",
+        "target": "赤岩",
+        "dmg": 21
+      },
+      {
+        "t": "hit",
+        "who": "烬刃",
+        "target": "赤岩",
+        "dmg": 186,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "烬刃",
+        "msg": "刃噬"
+      },
+      {
+        "t": "hit",
+        "who": "烬刃",
+        "target": "燧火",
+        "dmg": 267,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "烬刃",
+        "msg": "刃噬"
+      },
+      {
+        "t": "skill",
+        "who": "燧火",
+        "msg": "治疗 烬刃 +123"
+      },
+      {
+        "t": "skill",
+        "who": "燧火",
+        "msg": "治疗 汐雨 +107"
+      },
+      {
+        "t": "hit",
+        "who": "赤岩",
+        "target": "汐雨",
+        "dmg": 40,
+        "crit": false,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "赤岩",
+        "msg": "嘲讽全场（2 回合）"
+      },
+      {
+        "t": "reflect",
+        "who": "赤岩",
+        "target": "赤岩",
+        "dmg": 6
+      },
+      {
+        "t": "hit",
+        "who": "赤岩",
+        "target": "赤岩",
+        "dmg": 34,
+        "crit": true,
+        "skill": true
+      },
+      {
+        "t": "skill",
+        "who": "赤岩",
+        "msg": "嘲讽全场（2 回合）"
+      },
+      {
+        "t": "reflect",
+        "who": "疾影",
+        "target": "赤岩",
+        "dmg": 14
+      },
+      {
+        "t": "hit",
+        "who": "疾影",
+        "target": "赤岩",
+        "dmg": 86,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "疾影",
+        "target": "赤岩",
+        "dmg": 9
+      },
+      {
+        "t": "hit",
+        "who": "疾影",
+        "target": "赤岩",
+        "dmg": 56,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "焚羽",
+        "target": "赤岩",
+        "dmg": 12
+      },
+      {
+        "t": "hit",
+        "who": "焚羽",
+        "target": "赤岩",
+        "dmg": 73,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "汐雨",
+        "target": "赤岩",
+        "dmg": 9
+      },
+      {
+        "t": "hit",
+        "who": "汐雨",
+        "target": "赤岩",
+        "dmg": 56,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "烬刃",
+        "target": "赤岩",
+        "dmg": 20
+      },
+      {
+        "t": "hit",
+        "who": "烬刃",
+        "target": "赤岩",
+        "dmg": 117,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "烬刃",
+        "target": "赤岩",
+        "dmg": 15
+      },
+      {
+        "t": "hit",
+        "who": "烬刃",
+        "target": "赤岩",
+        "dmg": 87,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "燧火",
+        "target": "赤岩",
+        "dmg": 9
+      },
+      {
+        "t": "hit",
+        "who": "燧火",
+        "target": "赤岩",
+        "dmg": 55,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "燧火",
+        "target": "赤岩",
+        "dmg": 7
+      },
+      {
+        "t": "hit",
+        "who": "燧火",
+        "target": "赤岩",
+        "dmg": 41,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "赤岩",
+        "target": "赤岩",
+        "dmg": 7
+      },
+      {
+        "t": "hit",
+        "who": "赤岩",
+        "target": "赤岩",
+        "dmg": 44,
+        "crit": false,
+        "skill": false
+      },
+      {
+        "t": "reflect",
+        "who": "赤岩",
+        "target": "赤岩",
+        "dmg": 7
+      }
+    ]
+  }
+}
