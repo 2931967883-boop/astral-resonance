@@ -5,11 +5,13 @@ from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.oxml.ns import qn
 
 HERE = r'C:\Users\29319\Documents\deepseek-harness\default-workspace\portfolio-bondfront'
 OUT = os.path.join(HERE, 'portfolio_docs')
 os.makedirs(OUT, exist_ok=True)
+PHOTO = r'C:\Users\29319\Documents\deepseek-harness\default-workspace\photo.png'
 
 NAVY = RGBColor(0x1F, 0x2A, 0x44)
 GOLD = RGBColor(0xB0, 0x80, 0x1F)
@@ -84,7 +86,7 @@ def job_entry(doc, title, role, period, bullets):
 doc = Document()
 sec = doc.sections[0]
 sec.left_margin = sec.right_margin = Cm(1.4)
-sec.top_margin = sec.bottom_margin = Cm(0.9)
+sec.top_margin = sec.bottom_margin = Cm(0.7)
 
 # Normal 样式默认字体
 style = doc.styles['Normal']
@@ -92,14 +94,32 @@ style.font.name = '微软雅黑'
 style.font.size = Pt(10.5)
 style.element.rPr.rFonts.set(qn('w:eastAsia'), '微软雅黑')
 
-# 头部
-p = para(doc, '李　民', size=22, bold=True, color=NAVY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
-para(doc, '游戏策划（系统 / 数值方向）· 2027 届 · 安徽大学 软件工程 本科', size=11, bold=True,
-     color=GOLD, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
-para(doc, '198-2656-6369 ｜ 微信 2931967883 ｜ 2931967883@qq.com ｜ 可实习 6 个月以上，接受异地 ｜ 作品集：2931967883-boop.github.io',
-     size=9.5, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
-para(doc, '可玩原型：https://2931967883-boop.github.io/astral-resonance/',
-     size=9.5, color=GOLD, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
+# 头部：左侧信息 + 右侧证件照
+def cell_para(cell, text, size=10.5, bold=False, color=None, align=None, space_after=2, first=False):
+    p = cell.paragraphs[0] if (first or not cell.paragraphs[0].runs) else cell.add_paragraph()
+    r = p.add_run(text)
+    set_run(r, size=size, bold=bold, color=color)
+    if align is not None:
+        p.alignment = align
+    p.paragraph_format.space_after = Pt(space_after)
+    p.paragraph_format.line_spacing = 1.15
+    return p
+
+tbl = doc.add_table(rows=1, cols=2)
+tbl.autofit = False
+tbl.columns[0].width = Cm(13.8)
+tbl.columns[1].width = Cm(3.6)
+lc, rc = tbl.cell(0, 0), tbl.cell(0, 1)
+cell_para(lc, '李　民', 20, True, NAVY, WD_ALIGN_PARAGRAPH.CENTER, 2, first=True)
+cell_para(lc, '游戏策划（系统 / 数值方向）· 2027 届 · 安徽大学 软件工程 本科', 11, True, GOLD, WD_ALIGN_PARAGRAPH.CENTER, 2)
+cell_para(lc, '198-2656-6369 ｜ 微信 2931967883 ｜ 2931967883@qq.com ｜ 可实习 6 个月以上，接受异地', 9.5, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
+cell_para(lc, '作品集：2931967883-boop.github.io ｜ 试玩：2931967883-boop.github.io/astral-resonance ｜ SLOT LAB：2931967883-boop.github.io/slot-lab', 9.5, color=GOLD, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
+if os.path.exists(PHOTO):
+    pr = rc.paragraphs[0]
+    run = pr.add_run()
+    run.add_picture(PHOTO, width=Cm(2.4))
+    pr.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    rc.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
 
 # 项目与作品（置顶：核心作品）
 sec_title(doc, '项目与作品')
