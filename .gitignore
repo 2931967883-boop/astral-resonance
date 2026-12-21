@@ -4,3 +4,5 @@ edge*.err
 .ui_check.js
 __pycache__/
 *.pyc
+.edge-*
+
