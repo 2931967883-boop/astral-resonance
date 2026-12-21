@@ -1,0 +1,212 @@
+# -*- coding: utf-8 -*-
+"""生成：① 优化版游戏策划简历（弱化陪玩业务）② HR 可直接查看的作品集文档。"""
+import os
+from docx import Document
+from docx.shared import Pt, Cm, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml.ns import qn
+
+HERE = r'C:\Users\29319\Documents\deepseek-harness\default-workspace\portfolio-bondfront'
+OUT = os.path.join(HERE, 'portfolio_docs')
+os.makedirs(OUT, exist_ok=True)
+
+NAVY = RGBColor(0x1F, 0x2A, 0x44)
+GOLD = RGBColor(0xB0, 0x80, 0x1F)
+GRAY = RGBColor(0x5A, 0x63, 0x78)
+LIGHT = RGBColor(0xEE, 0xF1, 0xF7)
+
+
+def set_run(r, font='微软雅黑', size=11, bold=False, color=None):
+    r.font.name = font
+    r.font.size = Pt(size)
+    r.font.bold = bold
+    if color is not None:
+        r.font.color.rgb = color
+    r._element.rPr.rFonts.set(qn('w:eastAsia'), font)
+
+
+def para(doc, text, size=10.5, bold=False, color=None, align=None, space_after=2, indent=False):
+    p = doc.add_paragraph()
+    r = p.add_run(text)
+    set_run(r, size=size, bold=bold, color=color)
+    if align is not None:
+        p.alignment = align
+    p.paragraph_format.space_after = Pt(space_after)
+    p.paragraph_format.line_spacing = 1.15
+    if indent:
+        p.paragraph_format.first_line_indent = Pt(21)
+    return p
+
+
+def sec_title(doc, text):
+    p = doc.add_paragraph()
+    r = p.add_run(text)
+    set_run(r, size=13, bold=True, color=NAVY)
+    p.paragraph_format.space_before = Pt(6)
+    p.paragraph_format.space_after = Pt(4)
+    # 下边框
+    pPr = p._p.get_or_add_pPr()
+    pBdr = pPr.makeelement(qn('w:pBdr'), {})
+    bottom = pPr.makeelement(qn('w:bottom'), {qn('w:val'): 'single', qn('w:sz'): '8', qn('w:space'): '2', qn('w:color'): 'B0801F'})
+    pBdr.append(bottom)
+    pPr.append(pBdr)
+    return p
+
+
+def item(doc, head, text, head_color=NAVY):
+    p = doc.add_paragraph()
+    r = p.add_run('· ' + head + '：')
+    set_run(r, size=10.5, bold=True, color=head_color)
+    r2 = p.add_run(text)
+    set_run(r2, size=10.5)
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.line_spacing = 1.3
+    return p
+
+
+def job_entry(doc, title, role, period, bullets):
+    p = doc.add_paragraph()
+    r = p.add_run(title)
+    set_run(r, size=11.5, bold=True, color=NAVY)
+    r2 = p.add_run('　·　' + role + '　' + period)
+    set_run(r2, size=10, color=GRAY)
+    p.paragraph_format.space_after = Pt(2)
+    for b in bullets:
+        p2 = doc.add_paragraph()
+        r3 = p2.add_run('· ' + b)
+        set_run(r3, size=10)
+        p2.paragraph_format.space_after = Pt(0)
+        p2.paragraph_format.line_spacing = 1.15
+
+
+# ================= ① 优化版简历 =================
+doc = Document()
+sec = doc.sections[0]
+sec.left_margin = sec.right_margin = Cm(1.4)
+sec.top_margin = sec.bottom_margin = Cm(0.9)
+
+# Normal 样式默认字体
+style = doc.styles['Normal']
+style.font.name = '微软雅黑'
+style.font.size = Pt(10.5)
+style.element.rPr.rFonts.set(qn('w:eastAsia'), '微软雅黑')
+
+# 头部
+p = para(doc, '李　民', size=22, bold=True, color=NAVY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
+para(doc, '游戏策划（系统 / 数值方向）· 2027 届 · 安徽大学 软件工程 本科', size=11, bold=True,
+     color=GOLD, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
+para(doc, '198-2656-6369 ｜ 微信 2931967883 ｜ 2931967883@qq.com ｜ 可实习 6 个月以上，接受异地 ｜ 作品集：2931967883-boop.github.io',
+     size=9.5, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
+para(doc, '可玩原型：https://2931967883-boop.github.io/astral-resonance/',
+     size=9.5, color=GOLD, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=1)
+
+# 项目与作品（置顶：核心作品）
+sec_title(doc, '项目与作品')
+job_entry(doc, '星轨共鸣 Astral Resonance（可玩原型 · 在线试玩）', '独立完成 · AI 协作开发', '2026.10 – 2026.12', [
+    '设计「站位即羁绊」战斗系统：3×3 布阵、同阵营相邻成线，2/3/4 人映射羁绊 Ⅰ/Ⅱ/Ⅲ；完成 20 单位（5 阵营 × 4 职业）数值设计与 PvE 冒险模式（商店经济、升星、装备、12 波关卡）',
+    '数值经 10,000 局蒙特卡洛模拟校准：镜像 49.6%、满羁绊对零羁绊胜率 80%+、阵营互克 40%–65%；难度曲线用贪婪策略 bot 批量模拟标定',
+    '纯前端零依赖实现（引擎与页面共用同一份代码，Node 可复现全部数值结论），已部署 GitHub Pages，完整策划案 17 页',
+])
+job_entry(doc, '休闲博彩品类拆解（乐牛游戏校招笔试实操）', '独立完成', '2026.11', [
+    'Crazy Train 体验与策划报告（15 页）：核心循环、付费点节奏拆解与改进提案；老虎机品类拆解手册：RTP / 波动等级 / 免费旋转机制图谱',
+])
+job_entry(doc, '校园电竞陪练平台「江湖电竞」', '创始人 / 产品负责人', '2026.09 – 至今', [
+    '从 0 搭建「下单 → 派单 → 试音 → 选人 → 履约 → 互评」交易闭环并独立完成四端开发；用 Excel 建立六档定价模型，测算毛利与盈亏平衡单量，设计客户分层机制提升复购',
+])
+
+# 工作经历
+sec_title(doc, '工作经历')
+job_entry(doc, '润宇科技有限公司（智拓发展部）', '研发工程师', '2026.06 – 2026.09', [
+    '参与游戏攻略检索系统前端开发，独立负责查询界面交互逻辑，与产品、后端协同完成需求、联调与测试',
+])
+
+# 教育背景
+sec_title(doc, '教育背景')
+para(doc, '安徽大学 · 软件工程（计算机科学与技术学院）· 本科　2023.09 – 2027.06 ｜ 排名 20%–50% ｜ 相关课程：数据结构、操作系统、数据库系统原理、计算机组成原理', size=9.5, space_after=1)
+
+# 游戏经历
+sec_title(doc, '游戏经历')
+para(doc, '《三角洲行动》1000h+（搜打撤经济循环）｜《王者荣耀》1000h+（数值平衡）｜《文明 6》500h｜《元气骑士》500h（Roguelike）｜《泰拉瑞亚》300h｜《无畏契约》200h｜Steam 3A 500h', size=9)
+
+# 技能
+sec_title(doc, '技能')
+para(doc, '策划：系统拆解 / 竞品分析 / PRD 撰写 ｜ 数值：Excel 建模、SQL、蒙特卡洛批量模拟（Node/Python 万局级） ｜ 原型：Axure / 墨刀 / Figma、Unity 入门 ｜ 技术：Node.js / Python / C++，可独立开发可玩原型', size=10)
+
+doc.save(os.path.join(OUT, '简历_游戏策划_李民_优化版.docx'))
+print('简历 saved')
+
+# ================= ② 作品集展示文档 =================
+doc2 = Document()
+sec2 = doc2.sections[0]
+sec2.left_margin = sec2.right_margin = Cm(1.8)
+sec2.top_margin = sec2.bottom_margin = Cm(1.6)
+
+QR = r'C:\Users\29319\Documents\deepseek-harness\default-workspace\.tmpr\qr_portal.png'
+
+# 封面
+p = para(doc2, '游戏策划 · 作品集', size=30, bold=True, color=NAVY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
+para(doc2, '李　民 ｜ 系统 / 数值方向 ｜ 安徽大学 软件工程 2027 届', size=13, bold=True,
+     color=GOLD, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10)
+para(doc2, '一句话：我做的游戏，每一个数字都能回答「为什么」——数值不是拍脑袋，是 10,000 局蒙特卡洛跑出来的。',
+     size=11, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=14)
+doc2.add_picture(QR, width=Cm(3.6))
+doc2.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+para(doc2, '扫码查看在线作品集（含全部在线试玩与文档下载）', size=9, color=GRAY,
+     align=WD_ALIGN_PARAGRAPH.CENTER, space_after=4)
+para(doc2, 'https://2931967883-boop.github.io/', size=10, color=GOLD,
+     align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
+para(doc2, '可玩原型：https://2931967883-boop.github.io/astral-resonance/', size=10, color=GOLD,
+     align=WD_ALIGN_PARAGRAPH.CENTER, space_after=16)
+para(doc2, '联系方式：198-2656-6369 ｜ 微信 2931967883 ｜ 2931967883@qq.com', size=10, color=GRAY,
+     align=WD_ALIGN_PARAGRAPH.CENTER)
+doc2.add_page_break()
+
+# 核心作品
+sec_title(doc2, '一、核心作品 · 星轨共鸣 Astral Resonance（可玩原型）')
+para(doc2, '把卡牌游戏的「羁绊」从后台数值搬到棋盘空间：同阵营角色上下左右相邻即连成一条线，连线人数决定羁绊等级——站位本身成为策略。', size=10.5, indent=True)
+item(doc2, '核心机制', '3×3 布阵、同阵营相邻成线，2/3/4 人映射羁绊 Ⅰ/Ⅱ/Ⅲ（攻击 +5%/+10%/+15%）；跨阵营相邻吃对方已激活连线 50% 加成；每队最多激活 2 条连线')
+item(doc2, '内容规模', '20 单位（炎 / 水 / 风 / 雷 / 暗 5 阵营 × 4 职业）、5 套阵营机制（灼烧 / 潮生 / 迅捷 / 连锁 / 噬血）、12 波 PvE 关卡与 BOSS')
+item(doc2, '冒险模式（PvE）', '商店刷新与锁定、金币利息与连胜经济、买经验升人口、三合一升星（×1 / ×1.5 / ×2.2）、8 件装备掉落、12 波关卡难度曲线，进度自动存档')
+item(doc2, '数值验证', '10,000 局蒙特卡洛：镜像对局 49.6%（零偏差）、满羁绊对零羁绊 80%+（羁绊是真强度）、阵营互克 40%–65%（无无敌阵容）；难度曲线用贪婪策略 bot 批量模拟标定（bot 平均通过 8.0/12 波，BOSS 波 0% 留给会运营的玩家）')
+item(doc2, '工程与部署', '纯前端零依赖单文件 1.8MB，战斗引擎与页面共用同一份代码（Node 可直接复现全部数值结论）；20 张角色立绘 AI 生成（含生成脚本管线）；已部署 GitHub Pages，手机电脑点开即玩')
+
+para(doc2, '在线试玩：https://2931967883-boop.github.io/astral-resonance/ ｜ GitHub：https://github.com/2931967883-boop/astral-resonance ｜ 策划案：17 页完整文档（含单位表 / 经济规则 / 关卡表 / 迭代记录）', size=10, color=GOLD, space_after=6)
+
+imgs = [('shot_cover.png', '图 1 游戏封面与 AI 主视觉'), ('shot_adv.png', '图 2 冒险模式：商店 / 板凳 / 羁绊棋盘 / 装备'),
+        ('shot_advbattle.png', '图 3 波次战斗：立绘对阵、状态与战报'), ('shot_lab.png', '图 4 数值工坊：10,000 局模拟与期望伤害推导')]
+for i, (f, cap) in enumerate(imgs):
+    path = os.path.join(HERE, f)
+    if os.path.exists(path):
+        doc2.add_picture(path, width=Cm(15.5))
+        doc2.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        para(doc2, cap, size=9, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10)
+    if i % 2 == 1:
+        doc2.add_page_break()
+
+doc2.add_page_break()
+sec_title(doc2, '二、笔试实操 · 乐牛游戏校招（休闲博彩品类）')
+para(doc2, '2026 秋招真实笔试作品：以 Crazy Train（老虎机）为对象完成体验与策划报告，并沉淀品类拆解手册。', size=10.5, indent=True)
+item(doc2, 'Crazy Train 游戏体验与策划报告（15 页）', '体验框架 → 核心循环拆解 → 付费点与节奏分析 → 针对产品线的改进提案')
+item(doc2, '老虎机品类拆解手册', 'SLOT 品类机制图谱：RTP 返还率、波动等级与情绪节奏、免费旋转的「再来一次」设计、奖池与保底思路')
+item(doc2, '核心认知', 'RTP 决定长期留存天花板，波动档位决定单局情绪节奏；小奖高频喂反馈、大奖低频做钩子——数值与体验是一体两面')
+para(doc2, '文档见在线作品集：https://2931967883-boop.github.io/（「笔试实操」板块）', size=9.5, color=GOLD, space_after=8)
+
+sec_title(doc2, '三、创业实践 · 校园电竞陪练平台「江湖电竞」')
+para(doc2, '真实落地尝试：把「不可判断的服务」做成「可选择的服务」，完整跑通了从设计到出单的闭环。', size=10.5, indent=True)
+item(doc2, '机制设计', '「试音 + 首局体验价」替代盲选；陪练按击杀数 / 地图熟练度 / 沟通能力三维分级考核并设淘汰线')
+item(doc2, '数值与定价', 'Excel 建立「难度 × 等级」六档定价模型，反推每档毛利与盈亏平衡单量；客户分层（S/A/B/C）与转介绍机制提升复购')
+item(doc2, '实现', '独立完成四端系统（下单 / 客服后台 / 试音 / 选人），零依赖 Node.js 后端 + 响应式前端，19 项接口测试全覆盖')
+
+sec_title(doc2, '四、工作经历')
+para(doc2, '润宇科技有限公司（智拓发展部）· 研发工程师　2026.06 – 2026.09', size=10.5, bold=True, space_after=1)
+para(doc2, '参与游戏攻略检索系统前端开发，独立负责查询界面交互逻辑；与产品、后端协同完成需求分析、接口联调与功能测试。', size=10)
+
+sec_title(doc2, '五、能力栈')
+para(doc2, '数值设计：蒙特卡洛批量模拟、期望值推导、平衡矩阵、难度曲线标定 ｜ 系统策划：经济循环、成长线、商店/合成/装备、关卡波次设计 ｜ 原型开发：HTML/CSS/JS 单文件可玩原型、Node 批量模拟、Python 数据分析 ｜ 文档：策划案、拆解报告、Word/PPT/Excel 熟练 ｜ AI 工具流：AI 生成立绘与素材管线、AI 协作开发，能独立维护并解释产出', size=10)
+
+sec_title(doc2, '六、游戏经历')
+para(doc2, '《三角洲行动》1000h+ ｜ 《王者荣耀》1000h+ ｜ 《文明 6》500h ｜ 《元气骑士》500h ｜ 《泰拉瑞亚》300h ｜ 《无畏契约》200h ｜ 《守望先锋》100h ｜ Steam 3A 合计 500h', size=10)
+
+doc2.save(os.path.join(OUT, '作品集_游戏策划_李民.docx'))
+print('作品集 saved')
