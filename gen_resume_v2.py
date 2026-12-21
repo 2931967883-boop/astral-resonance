@@ -109,7 +109,7 @@ job_entry(doc, '星轨共鸣 Astral Resonance（可玩原型 · 在线试玩）'
     '纯前端零依赖实现（引擎与页面共用同一份代码，Node 可复现全部数值结论），已部署 GitHub Pages，完整策划案 17 页',
 ])
 job_entry(doc, '休闲博彩品类拆解（乐牛游戏校招笔试实操）', '独立完成', '2026.11', [
-    'Crazy Train 体验与策划报告（15 页）：核心循环、付费点节奏拆解与改进提案；老虎机品类拆解手册：RTP / 波动等级 / 免费旋转机制图谱',
+    'Crazy Train 拆解报告（15 页）+ 老虎机品类拆解手册；配套开发《老虎机数值实验室》可交互原型：RTP / 波动 / 权重解析校准 + 蒙特卡洛验证，在线可玩',
 ])
 job_entry(doc, '校园电竞陪练平台「江湖电竞」', '创始人 / 产品负责人', '2026.09 – 至今', [
     '从 0 搭建「下单 → 派单 → 试音 → 选人 → 履约 → 互评」交易闭环并独立完成四端开发；用 Excel 建立六档定价模型，测算毛利与盈亏平衡单量，设计客户分层机制提升复购',
@@ -185,27 +185,39 @@ for i, (f, cap) in enumerate(imgs):
         doc2.add_page_break()
 
 doc2.add_page_break()
-sec_title(doc2, '二、笔试实操 · 乐牛游戏校招（休闲博彩品类）')
+sec_title(doc2, '二、第二原型 · 老虎机数值实验室 SLOT LAB（可交互工具）')
+para(doc2, '把「返还率 RTP / 波动等级 / 权重」三个旋钮做成在线工具，配套乐牛笔试的品类拆解——休闲博彩方向的能力证明。', size=10.5, indent=True)
+item(doc2, '校准方法论', '赔付表固定 → 每条线期望赔付由权重解析推导（P(连续3)=w³(1-w)、P(连续4)=w⁴(1-w)、P(连续5)=w⁵），免费转按二项分布折算，全局乘数 k = 目标RTP ÷ 单位乘数返还率，一次求解无需试错')
+item(doc2, '验证', '80 万局 ×2 蒙特卡洛验证，偏差 < ±0.5pp；命中率 / 免费转率 / 波动指数全部实测（三档波动实测 RTP 95.77%–96.19%）')
+item(doc2, '交互', '目标返还率 85%–98.5% 可调、三档波动切换、累计返还率收敛曲线、单局赢额分布直方图、实时转轮与中奖高亮')
+slot_img = os.path.join(os.path.dirname(HERE), 'slot-lab', 'shot_slot.png')
+if os.path.exists(slot_img):
+    doc2.add_picture(slot_img, width=Cm(15.5))
+    doc2.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    para(doc2, '老虎机数值实验室界面（在线可用）', size=9, color=GRAY, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8)
+para(doc2, '在线使用：https://2931967883-boop.github.io/slot-lab/ ｜ GitHub：https://github.com/2931967883-boop/slot-lab', size=10, color=GOLD, space_after=8)
+
+sec_title(doc2, '三、笔试实操 · 乐牛游戏校招（休闲博彩品类）')
 para(doc2, '2026 秋招真实笔试作品：以 Crazy Train（老虎机）为对象完成体验与策划报告，并沉淀品类拆解手册。', size=10.5, indent=True)
 item(doc2, 'Crazy Train 游戏体验与策划报告（15 页）', '体验框架 → 核心循环拆解 → 付费点与节奏分析 → 针对产品线的改进提案')
 item(doc2, '老虎机品类拆解手册', 'SLOT 品类机制图谱：RTP 返还率、波动等级与情绪节奏、免费旋转的「再来一次」设计、奖池与保底思路')
 item(doc2, '核心认知', 'RTP 决定长期留存天花板，波动档位决定单局情绪节奏；小奖高频喂反馈、大奖低频做钩子——数值与体验是一体两面')
 para(doc2, '文档见在线作品集：https://2931967883-boop.github.io/（「笔试实操」板块）', size=9.5, color=GOLD, space_after=8)
 
-sec_title(doc2, '三、创业实践 · 校园电竞陪练平台「江湖电竞」')
+sec_title(doc2, '四、创业实践 · 校园电竞陪练平台「江湖电竞」')
 para(doc2, '真实落地尝试：把「不可判断的服务」做成「可选择的服务」，完整跑通了从设计到出单的闭环。', size=10.5, indent=True)
 item(doc2, '机制设计', '「试音 + 首局体验价」替代盲选；陪练按击杀数 / 地图熟练度 / 沟通能力三维分级考核并设淘汰线')
 item(doc2, '数值与定价', 'Excel 建立「难度 × 等级」六档定价模型，反推每档毛利与盈亏平衡单量；客户分层（S/A/B/C）与转介绍机制提升复购')
 item(doc2, '实现', '独立完成四端系统（下单 / 客服后台 / 试音 / 选人），零依赖 Node.js 后端 + 响应式前端，19 项接口测试全覆盖')
 
-sec_title(doc2, '四、工作经历')
+sec_title(doc2, '五、工作经历')
 para(doc2, '润宇科技有限公司（智拓发展部）· 研发工程师　2026.06 – 2026.09', size=10.5, bold=True, space_after=1)
 para(doc2, '参与游戏攻略检索系统前端开发，独立负责查询界面交互逻辑；与产品、后端协同完成需求分析、接口联调与功能测试。', size=10)
 
-sec_title(doc2, '五、能力栈')
+sec_title(doc2, '六、能力栈')
 para(doc2, '数值设计：蒙特卡洛批量模拟、期望值推导、平衡矩阵、难度曲线标定 ｜ 系统策划：经济循环、成长线、商店/合成/装备、关卡波次设计 ｜ 原型开发：HTML/CSS/JS 单文件可玩原型、Node 批量模拟、Python 数据分析 ｜ 文档：策划案、拆解报告、Word/PPT/Excel 熟练 ｜ AI 工具流：AI 生成立绘与素材管线、AI 协作开发，能独立维护并解释产出', size=10)
 
-sec_title(doc2, '六、游戏经历')
+sec_title(doc2, '七、游戏经历')
 para(doc2, '《三角洲行动》1000h+ ｜ 《王者荣耀》1000h+ ｜ 《文明 6》500h ｜ 《元气骑士》500h ｜ 《泰拉瑞亚》300h ｜ 《无畏契约》200h ｜ 《守望先锋》100h ｜ Steam 3A 合计 500h', size=10)
 
 doc2.save(os.path.join(OUT, '作品集_游戏策划_李民.docx'))
